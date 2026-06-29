@@ -2,14 +2,16 @@ from django.urls import reverse
 from rest_framework import status
 from rest_framework.test import APITestCase
 from .models import Employee
+from departments.models import Department
 
 class EmployeeAPITests(APITestCase):
     def setUp(self):
+        self.department = Department.objects.create(name='Engineering')
         self.employee_data = {
             'first_name': 'John',
             'last_name': 'Doe',
             'email': 'john.doe@example.com',
-            'department': 'Engineering'
+            'department': self.department,
         }
         self.employee = Employee.objects.create(**self.employee_data)
         self.url = '/api/employees/'
@@ -22,7 +24,7 @@ class EmployeeAPITests(APITestCase):
             'first_name': 'Jane',
             'last_name': 'Smith',
             'email': 'jane.smith@example.com',
-            'department': 'Marketing'
+            'department': self.department.id,
         }
         response = self.client.post(self.url, data, format='json')
         self.assertEqual(response.status_code, status.HTTP_201_CREATED)
