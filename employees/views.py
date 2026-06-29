@@ -6,5 +6,5 @@ class EmployeeViewSet(viewsets.ModelViewSet):
     """
     API endpoint that allows employees to be viewed or edited.
     """
-    queryset = Employee.objects.all().order_by('-date_joined')
+    queryset = Employee.objects.all().order_by('-joining_date')
     serializer_class = EmployeeSerializer
